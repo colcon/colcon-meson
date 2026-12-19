@@ -12,7 +12,10 @@ from typing import List
 # colcon
 from colcon_core.environment import create_environment_scripts
 from colcon_core.logging import colcon_logger
+from colcon_core.shell import create_environment_hook
 from colcon_core.shell import get_command_environment
+from colcon_core.task import create_file
+from colcon_core.task import install
 from colcon_core.task import run
 from colcon_core.task import TaskExtensionPoint
 # meson
@@ -339,16 +342,37 @@ class MesonBuildTask(TaskExtensionPoint):
 
 
 class RosMesonBuildTask(TaskExtensionPoint):
-    """Task to build a Meson project."""
+    """Task to build a Meson project with a package.xml as a ROS package."""
 
     async def build(self):
         """Full build pipeline for a Meson project with a package.xml.
 
+        On top of the Meson build, this makes the project a ROS package that
+        tools like 'ros2 pkg', 'ros2 run' and 'ros2 launch' find:
+        the install prefix is added to 'AMENT_PREFIX_PATH', and the package
+        marker in the ament resource index and the package manifest are
+        installed if the project does not install them itself.
+
         Returns:
             int: return code
         """
+        args = self.context.args
+        pkg_name = self.context.pkg.name
+
+        additional_hooks = create_environment_hook(
+            'ament_prefix_path', Path(args.install_base), pkg_name,
+            'AMENT_PREFIX_PATH', '', mode='prepend')
+
         meson_extension = MesonBuildTask()
         meson_extension.set_context(context=self.context)
-        rc = await meson_extension.build()
+        rc = await meson_extension.build(additional_hooks=additional_hooks)
         if rc:
             return rc
+
+        marker = Path('share') / 'ament_index' / 'resource_index' / 'packages' / pkg_name
+        if not (Path(args.install_base) / marker).exists():
+            create_file(args, str(marker))
+
+        manifest = Path('share') / pkg_name / 'package.xml'
+        if not (Path(args.install_base) / manifest).exists():
+            install(args, 'package.xml', str(manifest))
