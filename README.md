@@ -24,6 +24,16 @@ Arguments can be passed to `meson setup` via `--meson-args`:
 
 See `meson setup -h` for a detailed list of arguments.
 
+## Running tests
+
+`colcon test` runs the tests of a Meson package with `meson test`. Arguments can be passed via `--meson-test-args`:
+```sh
+colcon test --packages-select $PACKAGE --meson-test-args \
+    --suite $SUITE
+```
+
+The results are written in the JUnit format to `meson-logs/testlog.junit.xml` in the build directory of the package, where `colcon test-result` finds them.
+
 ## ROS packages
 
 A Meson project with a `package.xml` that declares the build type `meson` is built as a ROS package:

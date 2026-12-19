@@ -98,6 +98,12 @@ jobs:
           colcon build --event-handlers=console_direct+
           test -f install/meson_test_project/bin/meson_test_project
 
+      - name: test
+        working-directory: test/meson_test_project
+        run: |
+          colcon test --event-handlers=console_direct+
+          test -f build/meson_test_project/meson-logs/testlog.junit.xml
+
       - name: reconfigure (buildtype=debug)
         working-directory: test/meson_test_project
         run: |

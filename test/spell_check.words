@@ -16,12 +16,15 @@ colcon
 configfile
 coredata
 defcfg
+diehl
 dpython
+errorlogs
 holderify
 importlib
 initialise
 interpreterbase
 iterdir
+junit
 lastinstalltargetfile
 libdir
 linter
@@ -52,8 +55,10 @@ rmtree
 scspell
 setuptools
 sourcedir
+spencer
 subdata
 subparsers
 subpath
+testlog
 thomas
 unholder
