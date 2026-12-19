@@ -12,6 +12,7 @@ from typing import List
 # colcon
 from colcon_core.environment import create_environment_scripts
 from colcon_core.logging import colcon_logger
+from colcon_core.python_install_path import get_python_install_path
 from colcon_core.shell import create_environment_hook
 from colcon_core.shell import get_command_environment
 from colcon_core.task import create_file
@@ -117,6 +118,13 @@ def get_default_args(args: Namespace) -> List[str]:
     margs += ["--libdir=lib"]
 
     margs += ["--prefix=" + args.install_base]
+
+    # the Python module of meson installs by default to distribution specific
+    # directories, e.g. "lib/python3/dist-packages", but the PythonPath
+    # hook only searches in the install path used by colcon
+    python_path = get_python_install_path('purelib', {'base': args.install_base})
+    margs += ["-Dpython.purelibdir=" + str(python_path)]
+    margs += ["-Dpython.platlibdir=" + str(python_path)]
 
     # build in release mode by default
     margs += ["--buildtype=release"]

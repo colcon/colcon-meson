@@ -16,6 +16,7 @@ colcon
 configfile
 coredata
 defcfg
+dpython
 holderify
 importlib
 initialise
@@ -38,7 +39,10 @@ nargs
 newcfg
 oldcfg
 pathlib
+platlibdir
 prepend
+purelib
+purelibdir
 pydocstyle
 pytest
 qualname
