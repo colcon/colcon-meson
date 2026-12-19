@@ -1,3 +1,4 @@
+ament
 apache
 argparse
 arraystatement
@@ -15,11 +16,15 @@ colcon
 configfile
 coredata
 defcfg
+diehl
+dpython
+errorlogs
 holderify
 importlib
 initialise
 interpreterbase
 iterdir
+junit
 lastinstalltargetfile
 libdir
 linter
@@ -37,6 +42,10 @@ nargs
 newcfg
 oldcfg
 pathlib
+platlibdir
+prepend
+purelib
+purelibdir
 pydocstyle
 pytest
 qualname
@@ -46,8 +55,10 @@ rmtree
 scspell
 setuptools
 sourcedir
+spencer
 subdata
 subparsers
 subpath
+testlog
 thomas
 unholder
